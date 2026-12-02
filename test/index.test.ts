@@ -5,7 +5,7 @@ import type {
   PostgresPoolPort,
 } from '../src/features/postgres/adapters/ports.js';
 import { PostgresDbAdapter } from '../src/features/postgres/adapters/PostgresDbAdapter.js';
-import { createPostgresAdapter } from '../src/index.js';
+import { createNeonPostgresAdapter, createPostgresAdapter } from '../src/index.js';
 
 const createPool = (): PostgresPoolPort & {
   readonly calls: string[];
@@ -32,6 +32,24 @@ const createPool = (): PostgresPoolPort & {
 
 test('rejects an empty PostgreSQL connection string before creating a pool', () => {
   expect(() => createPostgresAdapter({ connectionString: '  ' })).toThrow(
+    'PostgreSQL connectionString must not be empty.',
+  );
+});
+
+test('creates a Worker-compatible Neon adapter without opening a connection', () => {
+  const adapter = createNeonPostgresAdapter({ connectionString: 'postgresql://localhost/test' });
+
+  expect(adapter.capabilities).toMatchObject({
+    transactions: true,
+    returning: true,
+    realtime: false,
+    schemaGeneration: true,
+    directExecution: true,
+  });
+});
+
+test('rejects an empty Neon connection string before creating a pool', () => {
+  expect(() => createNeonPostgresAdapter({ connectionString: '  ' })).toThrow(
     'PostgreSQL connectionString must not be empty.',
   );
 });
