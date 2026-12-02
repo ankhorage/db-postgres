@@ -5,7 +5,7 @@ export interface PostgresRequestBudgetConfig {
   readonly limit: number;
   /** Abort window applied to every admitted execution; defaults to fifteen seconds. */
   readonly timeoutMs?: number;
-  /** Minimum spacing between two admissions per budget key; defaults to one second. */
+  /** Minimum spacing per budget key between admissions and from the previous settled execution; defaults to one second. */
   readonly minIntervalMs?: number;
   /** Budget table name; defaults to `ankhorage_request_budget`. */
   readonly tableName?: string;
@@ -34,7 +34,9 @@ export interface PostgresRequestBudget {
   /**
    * Atomically admit one request, or return `undefined` when the budget is exhausted, another
    * execution holds the lease, or the minimum spacing has not elapsed. Rejects when the state
-   * cannot be established, so callers never execute on uncertain admission.
+   * cannot be established, so callers never execute on uncertain admission. A lease never
+   * expires on its own: if a holder crashes or its release cannot be confirmed, the key stays
+   * closed until an operator clears `lease_token` for that `budget_key`.
    */
   reserveAsync(input: PostgresRequestBudgetInput): Promise<PostgresRequestReservation | undefined>;
   close(): Promise<void>;

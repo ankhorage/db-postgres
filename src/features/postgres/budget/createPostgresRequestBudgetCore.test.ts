@@ -11,8 +11,8 @@ const input = {
 interface BudgetRow {
   used: number;
   lastAdmittedAt: number;
+  lastSettledAt: number | undefined;
   leaseToken: string | undefined;
-  leaseExpiresAt: number | undefined;
 }
 
 /*** Capture the rejection of an operation that must fail closed. */
@@ -34,28 +34,24 @@ function createFakePool(options: { statements?: string[]; failRelease?: boolean 
       options.statements?.push(text);
       const empty = Promise.resolve({ rows: [] as TRecord[] });
       if (text.startsWith('INSERT')) {
-        const [key, limit, token, leaseMs, intervalMs] = values as [
-          string,
-          number,
-          string,
-          number,
-          number,
-        ];
+        const [key, limit, token, intervalMs] = values as [string, number, string, number];
         const row = rows.get(key);
         const admit = () => {
           rows.set(key, {
             used: (row?.used ?? 0) + 1,
             lastAdmittedAt: clock.now,
+            lastSettledAt: row?.lastSettledAt,
             leaseToken: token,
-            leaseExpiresAt: clock.now + leaseMs,
           });
           return Promise.resolve({
             rows: [{ used: (row?.used ?? 0) + 1 }] as unknown as TRecord[],
           });
         };
         if (row === undefined) return admit();
-        const leaseFree = row.leaseExpiresAt === undefined || row.leaseExpiresAt <= clock.now;
-        const spaced = row.lastAdmittedAt <= clock.now - intervalMs;
+        const leaseFree = row.leaseToken === undefined;
+        const spaced =
+          row.lastAdmittedAt <= clock.now - intervalMs &&
+          (row.lastSettledAt === undefined || row.lastSettledAt <= clock.now - intervalMs);
         return row.used < limit && leaseFree && spaced ? admit() : empty;
       }
       if (text.startsWith('UPDATE')) {
@@ -63,7 +59,7 @@ function createFakePool(options: { statements?: string[]; failRelease?: boolean 
         const [key, token] = values as [string, string];
         const row = rows.get(key);
         if (row?.leaseToken !== token) return empty;
-        rows.set(key, { ...row, leaseToken: undefined, leaseExpiresAt: undefined });
+        rows.set(key, { ...row, leaseToken: undefined, lastSettledAt: clock.now });
         return Promise.resolve({ rows: [{ used: row.used }] as unknown as TRecord[] });
       }
       return empty;
@@ -89,6 +85,7 @@ describe('durable PostgreSQL request budget', () => {
     clock.now += 5_000;
     expect(await budget.reserveAsync(input)).toBeUndefined();
     await first?.releaseAsync();
+    clock.now += 1_000;
     expect(await budget.reserveAsync(input)).toBeDefined();
   });
 
@@ -134,20 +131,39 @@ describe('request budget isolation and statement shape', () => {
     expect(statements).toHaveLength(1);
     expect(statements[0]).toContain('ON CONFLICT (budget_key) DO UPDATE');
     expect(statements[0]).toContain('budget.used < $2');
-    expect(statements[0]).toContain('budget.lease_expires_at <= now()');
+    expect(statements[0]).toContain('budget.lease_token IS NULL');
+    expect(statements[0]).not.toContain('lease_expires_at');
     expect(statements[0]).toContain('budget.last_admitted_at <= now() -');
+    expect(statements[0]).toContain('budget.last_settled_at <= now() -');
   });
 });
 
 describe('request budget fail-closed behavior', () => {
-  it('fails closed when the release cannot be confirmed and frees the key only on lease expiry', async () => {
-    const { pool, clock } = createFakePool({ failRelease: true });
+  it('keeps the key closed after an unconfirmed release or expired window until manual recovery', async () => {
+    const { pool, clock, rows } = createFakePool({ failRelease: true });
     const budget = createPostgresRequestBudgetCore(pool, { limit: 10, timeoutMs: 15_000 });
     const reservation = await budget.reserveAsync(input);
     expect(await rejectionOf(() => reservation?.releaseAsync())).toBeInstanceOf(Error);
-    clock.now += 5_000;
+    // No elapsed time, however long, frees an uncertain lease and permits a concurrent request.
+    clock.now += 24 * 60 * 60 * 1_000;
     expect(await budget.reserveAsync(input)).toBeUndefined();
-    clock.now += 15_000;
+    rows.forEach((row) => {
+      row.leaseToken = undefined;
+    });
+    clock.now += 1_000;
+    expect(await budget.reserveAsync(input)).toBeDefined();
+  });
+
+  it('spaces the next outbound execution from the previous settlement, not only its admission', async () => {
+    const { pool, clock } = createFakePool();
+    const budget = createPostgresRequestBudgetCore(pool, { limit: 10 });
+    const first = await budget.reserveAsync(input);
+    clock.now += 10_000;
+    await first?.releaseAsync();
+    expect(await budget.reserveAsync(input)).toBeUndefined();
+    clock.now += 999;
+    expect(await budget.reserveAsync(input)).toBeUndefined();
+    clock.now += 1;
     expect(await budget.reserveAsync(input)).toBeDefined();
   });
 
@@ -188,7 +204,8 @@ describe('request budget timeout and configuration', () => {
     expect(statements).toHaveLength(0);
     await budget.ensureSchemaAsync();
     expect(statements[0]).toContain('CREATE TABLE IF NOT EXISTS "ankhorage_request_budget"');
-    expect(statements[0]).toContain('lease_expires_at');
+    expect(statements[0]).toContain('last_settled_at');
+    expect(statements[0]).not.toContain('lease_expires_at');
     const { pool } = createFakePool();
     expect(() => createPostgresRequestBudgetCore(pool, { limit: 0 })).toThrow();
     expect(() => createPostgresRequestBudgetCore(pool, { limit: 1, minIntervalMs: -1 })).toThrow();
