@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_createPostgresRequestBudget as createPostgresRequestBudget
+  participant participant_createPostgresRequestBudgetCore as createPostgresRequestBudgetCore
+  participant participant_validatePostgresIdentifier as validatePostgresIdentifier
+  participant_createPostgresRequestBudget->>participant_createPostgresRequestBudgetCore: createPostgresRequestBudgetCore()
+  participant_createPostgresRequestBudgetCore->>participant_validatePostgresIdentifier: validatePostgresIdentifier()
+  participant_validatePostgresIdentifier-->>participant_createPostgresRequestBudgetCore: return
+  participant_createPostgresRequestBudgetCore-->>participant_createPostgresRequestBudget: return

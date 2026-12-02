@@ -1,5 +1,83 @@
 [
   {
+    "name": "createNeonPostgresAdapter",
+    "title": null,
+    "description": "Creates a Worker-compatible PostgreSQL adapter through Neon's official serverless driver.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PostgresAdapter",
+      "PostgresAdapterConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(config: PostgresAdapterConfig) => PostgresAdapter",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "PostgresAdapterConfig",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "PostgresAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createNeonPostgresRequestBudget",
+    "title": null,
+    "description": "Create a durable atomic request budget through Neon's Worker-compatible serverless driver.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PostgresRequestBudget",
+      "PostgresRequestBudgetConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(config: PostgresRequestBudgetConfig) => PostgresRequestBudget",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "PostgresRequestBudgetConfig",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "PostgresRequestBudget",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createPostgresAdapter",
     "title": null,
     "description": "Creates a provider-neutral PostgreSQL adapter from a standard connection string.",
@@ -32,6 +110,45 @@
           }
         ],
         "returnType": "PostgresAdapter",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createPostgresRequestBudget",
+    "title": null,
+    "description": "Create a durable atomic request budget on a standard PostgreSQL connection.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "value",
+    "modulePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+      "line": 7,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PostgresRequestBudget",
+      "PostgresRequestBudgetConfig"
+    ],
+    "signatures": [
+      {
+        "label": "(config: PostgresRequestBudgetConfig) => PostgresRequestBudget",
+        "parameters": [
+          {
+            "name": "config",
+            "type": "PostgresRequestBudgetConfig",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "PostgresRequestBudget",
         "returnDescription": null
       }
     ],
@@ -114,6 +231,185 @@
         "name": "close",
         "kind": "method",
         "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PostgresRequestBudget",
+    "title": null,
+    "description": "Durable admission shared across callers, processes and runtime isolates.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/postgres/budget/types.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/types.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "PostgresRequestBudgetInput",
+      "PostgresRequestReservation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "close",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "ensureSchemaAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "reserveAsync",
+        "kind": "method",
+        "type": "(input: PostgresRequestBudgetInput) => Promise<PostgresRequestReservation | undefined>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PostgresRequestBudgetConfig",
+    "title": null,
+    "description": "Configure a durable, atomic PostgreSQL request budget.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/postgres/budget/types.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/types.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "connectionString",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "limit",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "minIntervalMs",
+        "kind": "property",
+        "type": "number",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "tableName",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeoutMs",
+        "kind": "property",
+        "type": "number",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PostgresRequestBudgetInput",
+    "title": null,
+    "description": "Identify the budget a request draws from; structurally compatible with the API admission port.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/postgres/budget/types.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/types.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "operation",
+        "kind": "property",
+        "type": "{ readonly apiId: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "scope",
+        "kind": "property",
+        "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "PostgresRequestReservation",
+    "title": null,
+    "description": "One admitted execution; it holds the key's single-flight lease until released and never refunds the attempt.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/postgres/budget/types.ts",
+    "sourceLocation": {
+      "filePath": "src/features/postgres/budget/types.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "releaseAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "signal",
+        "kind": "property",
+        "type": "AbortSignal",
         "required": true,
         "description": null
       }

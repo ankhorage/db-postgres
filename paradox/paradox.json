@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.1.3",
+      "value": "v0.2.0",
       "color": "cb3837"
     },
     {
@@ -99,6 +99,80 @@
       ],
       "exports": [
         "PostgresDbAdapter"
+      ]
+    },
+    {
+      "path": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "src/features/postgres/budget/types.ts"
+      ],
+      "exports": [
+        "createNeonPostgresRequestBudget"
+      ]
+    },
+    {
+      "path": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "src/features/postgres/budget/types.ts"
+      ],
+      "exports": [
+        "createPostgresRequestBudget"
+      ]
+    },
+    {
+      "path": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/ports.ts",
+        "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/ports.ts",
+        "src/features/postgres/budget/types.ts",
+        "src/features/postgres/utils/validatePostgresIdentifier.ts"
+      ],
+      "exports": [
+        "createPostgresRequestBudgetCore"
+      ]
+    },
+    {
+      "path": "src/features/postgres/budget/types.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "PostgresRequestBudget",
+        "PostgresRequestBudgetConfig",
+        "PostgresRequestBudgetInput",
+        "PostgresRequestReservation"
+      ]
+    },
+    {
+      "path": "src/features/postgres/createNeonPostgresAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/PostgresDbAdapter.ts",
+        "src/features/postgres/types.ts"
+      ],
+      "exports": [
+        "createNeonPostgresAdapter"
       ]
     },
     {
@@ -253,10 +327,17 @@
       "isEntrypoint": true,
       "dependencies": [],
       "exports": [
+        "createNeonPostgresAdapter",
+        "createNeonPostgresRequestBudget",
         "createPostgresAdapter",
+        "createPostgresRequestBudget",
         "PostgresAdapter",
         "PostgresAdapterConfig",
-        "PostgresAdapterLifecycle"
+        "PostgresAdapterLifecycle",
+        "PostgresRequestBudget",
+        "PostgresRequestBudgetConfig",
+        "PostgresRequestBudgetInput",
+        "PostgresRequestReservation"
       ]
     },
     {
@@ -279,6 +360,84 @@
     }
   ],
   "exports": [
+    {
+      "name": "createNeonPostgresAdapter",
+      "title": null,
+      "description": "Creates a Worker-compatible PostgreSQL adapter through Neon's official serverless driver.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+        "line": 7,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PostgresAdapter",
+        "PostgresAdapterConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: PostgresAdapterConfig) => PostgresAdapter",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "PostgresAdapterConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "PostgresAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createNeonPostgresRequestBudget",
+      "title": null,
+      "description": "Create a durable atomic request budget through Neon's Worker-compatible serverless driver.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "line": 7,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PostgresRequestBudget",
+        "PostgresRequestBudgetConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: PostgresRequestBudgetConfig) => PostgresRequestBudget",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "PostgresRequestBudgetConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "PostgresRequestBudget",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
     {
       "name": "createPostgresAdapter",
       "title": null,
@@ -312,6 +471,45 @@
             }
           ],
           "returnType": "PostgresAdapter",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createPostgresRequestBudget",
+      "title": null,
+      "description": "Create a durable atomic request budget on a standard PostgreSQL connection.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "line": 7,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PostgresRequestBudget",
+        "PostgresRequestBudgetConfig"
+      ],
+      "signatures": [
+        {
+          "label": "(config: PostgresRequestBudgetConfig) => PostgresRequestBudget",
+          "parameters": [
+            {
+              "name": "config",
+              "type": "PostgresRequestBudgetConfig",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "PostgresRequestBudget",
           "returnDescription": null
         }
       ],
@@ -399,6 +597,185 @@
         }
       ],
       "structuredRows": []
+    },
+    {
+      "name": "PostgresRequestBudget",
+      "title": null,
+      "description": "Durable admission shared across callers, processes and runtime isolates.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/postgres/budget/types.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/types.ts",
+        "line": 31,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "PostgresRequestBudgetInput",
+        "PostgresRequestReservation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "close",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ensureSchemaAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "reserveAsync",
+          "kind": "method",
+          "type": "(input: PostgresRequestBudgetInput) => Promise<PostgresRequestReservation | undefined>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PostgresRequestBudgetConfig",
+      "title": null,
+      "description": "Configure a durable, atomic PostgreSQL request budget.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/postgres/budget/types.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/types.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "connectionString",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "limit",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "minIntervalMs",
+          "kind": "property",
+          "type": "number",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "tableName",
+          "kind": "property",
+          "type": "string",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "timeoutMs",
+          "kind": "property",
+          "type": "number",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PostgresRequestBudgetInput",
+      "title": null,
+      "description": "Identify the budget a request draws from; structurally compatible with the API admission port.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/postgres/budget/types.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/types.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "operation",
+          "kind": "property",
+          "type": "{ readonly apiId: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "scope",
+          "kind": "property",
+          "type": "{ readonly appId: string; readonly projectId: string; readonly environment: string; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "PostgresRequestReservation",
+      "title": null,
+      "description": "One admitted execution; it holds the key's single-flight lease until released and never refunds the attempt.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/postgres/budget/types.ts",
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/types.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "releaseAsync",
+          "kind": "method",
+          "type": "() => Promise<void>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "signal",
+          "kind": "property",
+          "type": "AbortSignal",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
@@ -434,6 +811,105 @@
         "filePath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
         "line": 183,
         "column": 7
+      }
+    },
+    {
+      "name": "createNeonPostgresRequestBudget",
+      "description": "Create a durable atomic request budget through Neon's Worker-compatible serverless driver.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "line": 7,
+        "column": 14
+      }
+    },
+    {
+      "name": "createPostgresRequestBudget",
+      "description": "Create a durable atomic request budget on a standard PostgreSQL connection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "line": 7,
+        "column": 14
+      }
+    },
+    {
+      "name": "rejectionOf",
+      "description": "Capture the rejection of an operation that must fail closed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createFakePool",
+      "description": "Emulate PostgreSQL's row-locked guarded upsert and lease release with a controllable clock.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "admit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "line": 39,
+        "column": 15
+      }
+    },
+    {
+      "name": "createPostgresRequestBudgetCore",
+      "description": "Compose the budget over a PostgreSQL pool port with one atomic guarded upsert per admission.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "line": 15,
+        "column": 14
+      }
+    },
+    {
+      "name": "budgetKey",
+      "description": "Derive the stable budget key from the verified scope and the external API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "line": 56,
+        "column": 7
+      }
+    },
+    {
+      "name": "createReservation",
+      "description": "Bound one admitted execution and free its lease only once it has settled; attempts are never refunded, and an unsettled lease never expires.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "line": 65,
+        "column": 7
+      }
+    },
+    {
+      "name": "createNeonPostgresAdapter",
+      "description": "Creates a Worker-compatible PostgreSQL adapter through Neon's official serverless driver.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+        "line": 7,
+        "column": 14
       }
     },
     {
@@ -704,15 +1180,59 @@
   "sequenceScenarios": [
     {
       "kind": "export",
+      "name": "createNeonPostgresAdapter",
+      "sourcePath": "src/features/postgres/createNeonPostgresAdapter.ts",
+      "symbolName": "createNeonPostgresAdapter",
+      "description": "Creates a Worker-compatible PostgreSQL adapter through Neon's official serverless driver.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createNeonPostgresRequestBudget",
+      "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+      "symbolName": "createNeonPostgresRequestBudget",
+      "description": "Create a durable atomic request budget through Neon's Worker-compatible serverless driver.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createPostgresAdapter",
       "sourcePath": "src/features/postgres/createPostgresAdapter.ts",
       "symbolName": "createPostgresAdapter",
       "description": "Creates a provider-neutral PostgreSQL adapter from a standard connection string.",
       "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createPostgresRequestBudget",
+      "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+      "symbolName": "createPostgresRequestBudget",
+      "description": "Create a durable atomic request budget on a standard PostgreSQL connection.",
+      "isReadme": false
     }
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/postgres/budget/types.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/postgres/createNeonPostgresAdapter.ts",
+        "sourcePath": "src/index.ts"
+      },
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/postgres/createPostgresAdapter.ts",
@@ -742,6 +1262,16 @@
         "fromPath": "test/postgres.integration.test.ts",
         "toPath": "src/index.ts",
         "sourcePath": "test/postgres.integration.test.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/createNeonPostgresAdapter.ts",
+        "toPath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
+        "sourcePath": "src/features/postgres/createNeonPostgresAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/createNeonPostgresAdapter.ts",
+        "toPath": "src/features/postgres/types.ts",
+        "sourcePath": "src/features/postgres/createNeonPostgresAdapter.ts"
       },
       {
         "fromPath": "src/features/postgres/createPostgresAdapter.ts",
@@ -802,6 +1332,61 @@
         "fromPath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
         "toPath": "src/features/postgres/adapters/ports.ts",
         "sourcePath": "src/features/postgres/adapters/PostgresDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "toPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "toPath": "src/features/postgres/budget/types.ts",
+        "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toPath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toPath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "toPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudget.ts",
+        "toPath": "src/features/postgres/budget/types.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toPath": "src/features/postgres/adapters/ports.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "toPath": "src/features/postgres/adapters/ports.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "toPath": "src/features/postgres/utils/validatePostgresIdentifier.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts",
+        "toPath": "src/features/postgres/budget/types.ts",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
       },
       {
         "fromPath": "src/features/postgres/queries/buildPostgresDeleteQuery.ts",
@@ -926,6 +1511,12 @@
         "fromSymbol": "test/index.test.ts",
         "toSymbol": "createPostgresAdapter",
         "callExpression": "createPostgresAdapter",
+        "sourcePath": "test/index.test.ts"
+      },
+      {
+        "fromSymbol": "test/index.test.ts",
+        "toSymbol": "createNeonPostgresAdapter",
+        "callExpression": "createNeonPostgresAdapter",
         "sourcePath": "test/index.test.ts"
       },
       {
@@ -1241,6 +1832,180 @@
         "sourcePath": "src/features/postgres/adapters/PostgresDbAdapter.ts"
       },
       {
+        "fromSymbol": "createNeonPostgresRequestBudget",
+        "toSymbol": "createPostgresRequestBudgetCore",
+        "callExpression": "createPostgresRequestBudgetCore",
+        "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toSymbol": "createPostgresRequestBudget",
+        "callExpression": "createPostgresRequestBudget",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudget.test.ts",
+        "toSymbol": "createNeonPostgresRequestBudget",
+        "callExpression": "createNeonPostgresRequestBudget",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.test.ts"
+      },
+      {
+        "fromSymbol": "createPostgresRequestBudget",
+        "toSymbol": "createPostgresRequestBudgetCore",
+        "callExpression": "createPostgresRequestBudgetCore",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "rejectionOf",
+        "toSymbol": "run",
+        "callExpression": "run",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "query",
+        "toSymbol": "admit",
+        "callExpression": "admit",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "it",
+        "callExpression": "it",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "createFakePool",
+        "callExpression": "createFakePool",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "createPostgresRequestBudgetCore",
+        "callExpression": "createPostgresRequestBudgetCore",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "reserveAsync",
+        "callExpression": "budget.reserveAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "releaseAsync",
+        "callExpression": "first?.releaseAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "releaseAsync",
+        "callExpression": "(await budget.reserveAsync(input))?.releaseAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "releaseAsync",
+        "callExpression": "reservation?.releaseAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "rejectionOf",
+        "callExpression": "rejectionOf",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "reserveAsync",
+        "callExpression": "broken.reserveAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "reserveAsync",
+        "callExpression": "defaults.reserveAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts",
+        "toSymbol": "ensureSchemaAsync",
+        "callExpression": "budget.ensureSchemaAsync",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.test.ts"
+      },
+      {
+        "fromSymbol": "createPostgresRequestBudgetCore",
+        "toSymbol": "validatePostgresIdentifier",
+        "callExpression": "validatePostgresIdentifier",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "ensureSchemaAsync",
+        "toSymbol": "query",
+        "callExpression": "pool.query",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "reserveAsync",
+        "toSymbol": "budgetKey",
+        "callExpression": "budgetKey",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "reserveAsync",
+        "toSymbol": "query",
+        "callExpression": "pool.query",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "reserveAsync",
+        "toSymbol": "createReservation",
+        "callExpression": "createReservation",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "close",
+        "toSymbol": "end",
+        "callExpression": "pool.end",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
+        "fromSymbol": "releaseAsync",
+        "toSymbol": "query",
+        "callExpression": "input.pool.query",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudgetCore.ts"
+      },
+      {
         "fromSymbol": "buildPostgresDeleteQuery",
         "toSymbol": "buildPostgresFilters",
         "callExpression": "buildPostgresFilters",
@@ -1404,6 +2169,51 @@
       }
     ],
     "typeReferences": [
+      {
+        "fromSymbol": "createNeonPostgresRequestBudget",
+        "toType": "PostgresRequestBudget",
+        "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "createNeonPostgresRequestBudget",
+        "toType": "PostgresRequestBudgetConfig",
+        "sourcePath": "src/features/postgres/budget/createNeonPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "createPostgresRequestBudget",
+        "toType": "PostgresRequestBudget",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "createPostgresRequestBudget",
+        "toType": "PostgresRequestBudgetConfig",
+        "sourcePath": "src/features/postgres/budget/createPostgresRequestBudget.ts"
+      },
+      {
+        "fromSymbol": "PostgresRequestBudget",
+        "toType": "PostgresRequestBudgetInput",
+        "sourcePath": "src/features/postgres/budget/types.ts"
+      },
+      {
+        "fromSymbol": "PostgresRequestBudget",
+        "toType": "PostgresRequestReservation",
+        "sourcePath": "src/features/postgres/budget/types.ts"
+      },
+      {
+        "fromSymbol": "PostgresRequestReservation",
+        "toType": "AbortSignal",
+        "sourcePath": "src/features/postgres/budget/types.ts"
+      },
+      {
+        "fromSymbol": "createNeonPostgresAdapter",
+        "toType": "PostgresAdapter",
+        "sourcePath": "src/features/postgres/createNeonPostgresAdapter.ts"
+      },
+      {
+        "fromSymbol": "createNeonPostgresAdapter",
+        "toType": "PostgresAdapterConfig",
+        "sourcePath": "src/features/postgres/createNeonPostgresAdapter.ts"
+      },
       {
         "fromSymbol": "createPostgresAdapter",
         "toType": "PostgresAdapter",
