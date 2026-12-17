@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+### Patch Changes
+
+- bc5cb7b: Report a collection as `incompatible` when the existing table has an undeclared NOT NULL column without a default or database-generated value, since such a column makes declarative inserts fail. Schema introspection now reads identity and generated columns.
+
 ## 0.3.0
 
 ### Minor Changes

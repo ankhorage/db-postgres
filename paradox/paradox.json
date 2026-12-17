@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.3.1",
       "color": "cb3837"
     },
     {
@@ -1150,8 +1150,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 28,
+        "line": 30,
         "column": 14
+      }
+    },
+    {
+      "name": "compareExtraColumns",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 40,
+        "column": 7
       }
     },
     {
@@ -1161,7 +1172,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 36,
+        "line": 59,
         "column": 7
       }
     },
@@ -1172,7 +1183,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 63,
+        "line": 86,
         "column": 7
       }
     },
@@ -1183,7 +1194,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 77,
+        "line": 100,
         "column": 7
       }
     },
@@ -1194,7 +1205,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 91,
+        "line": 114,
         "column": 7
       }
     },
@@ -1205,7 +1216,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 106,
+        "line": 129,
         "column": 7
       }
     },
@@ -1216,7 +1227,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 127,
+        "line": 150,
         "column": 7
       }
     },
@@ -1227,7 +1238,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 141,
+        "line": 164,
         "column": 7
       }
     },
@@ -1238,7 +1249,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 152,
+        "line": 175,
         "column": 7
       }
     },
@@ -1249,7 +1260,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 153,
+        "line": 176,
         "column": 9
       }
     },
@@ -1260,7 +1271,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 164,
+        "line": 187,
         "column": 7
       }
     },
@@ -1271,7 +1282,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
-        "line": 176,
+        "line": 199,
         "column": 7
       }
     },
@@ -1282,7 +1293,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
-        "line": 45,
+        "line": 46,
         "column": 14
       }
     },
@@ -1293,7 +1304,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
-        "line": 64,
+        "line": 66,
         "column": 7
       }
     },
@@ -1875,6 +1886,12 @@
         "fromSymbol": "test/createCollectionProvisioning.test.ts",
         "toSymbol": "createCount",
         "callExpression": "createCount",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "extraColumn",
+        "callExpression": "extraColumn",
         "sourcePath": "test/createCollectionProvisioning.test.ts"
       },
       {
@@ -2553,6 +2570,12 @@
         "fromSymbol": "comparePostgresCollection",
         "toSymbol": "comparePrimaryKey",
         "callExpression": "comparePrimaryKey",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "comparePostgresCollection",
+        "toSymbol": "compareExtraColumns",
+        "callExpression": "compareExtraColumns",
         "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
       },
       {
