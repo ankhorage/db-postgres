@@ -11,6 +11,7 @@ interface ColumnRow {
   readonly type: string;
   readonly not_null: boolean;
   readonly default_expression: string | null;
+  readonly is_generated: boolean;
 }
 
 interface ConstraintRow {
@@ -19,7 +20,7 @@ interface ConstraintRow {
 }
 
 // Ordinary and partitioned tables only: views and sequences must not count as existing collections.
-const COLUMNS_SQL = `SELECT a.attname::text AS name, format_type(a.atttypid, a.atttypmod) AS type, a.attnotnull AS not_null, pg_get_expr(d.adbin, d.adrelid) AS default_expression
+const COLUMNS_SQL = `SELECT a.attname::text AS name, format_type(a.atttypid, a.atttypmod) AS type, a.attnotnull AS not_null, pg_get_expr(d.adbin, d.adrelid) AS default_expression, (a.attidentity::text <> '' OR a.attgenerated::text <> '') AS is_generated
 FROM pg_attribute a
 JOIN pg_class c ON c.oid = a.attrelid
 JOIN pg_namespace n ON n.oid = c.relnamespace
@@ -56,6 +57,7 @@ export const introspectPostgresCollectionAsync = async (
       type: row.type,
       notNull: row.not_null,
       defaultExpression: row.default_expression,
+      generated: row.is_generated,
     })),
     constraints: constraints.rows.map(toConstraint),
   };
