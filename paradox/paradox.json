@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -94,6 +94,7 @@
         "src/features/postgres/queries/buildPostgresUpdateQuery.ts",
         "src/features/postgres/schema/buildPostgresCreateCollectionSql.ts",
         "src/features/postgres/schema/buildPostgresDeleteCollectionSql.ts",
+        "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
         "src/features/postgres/types.ts",
         "src/features/postgres/utils/toPostgresAdapterError.ts"
       ],
@@ -277,6 +278,41 @@
       ]
     },
     {
+      "path": "src/features/postgres/schema/comparePostgresCollection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/postgresSchema.ts"
+      ],
+      "exports": [
+        "comparePostgresCollection"
+      ]
+    },
+    {
+      "path": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/ports.ts",
+        "src/types/postgresSchema.ts"
+      ],
+      "exports": [
+        "introspectPostgresCollectionAsync"
+      ]
+    },
+    {
+      "path": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/ports.ts",
+        "src/features/postgres/schema/comparePostgresCollection.ts",
+        "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "src/features/postgres/utils/toPostgresAdapterError.ts",
+        "src/types/postgresSchema.ts"
+      ],
+      "exports": [
+        "provisionPostgresCollectionAsync"
+      ]
+    },
+    {
       "path": "src/features/postgres/types.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -339,6 +375,25 @@
         "PostgresRequestBudgetInput",
         "PostgresRequestReservation"
       ]
+    },
+    {
+      "path": "src/types/postgresSchema.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "PostgresCollectionSnapshot",
+        "PostgresColumnSnapshot",
+        "PostgresConstraintSnapshot"
+      ]
+    },
+    {
+      "path": "test/createCollectionProvisioning.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/postgres/adapters/ports.ts",
+        "src/features/postgres/adapters/PostgresDbAdapter.ts"
+      ],
+      "exports": []
     },
     {
       "path": "test/index.test.ts",
@@ -787,7 +842,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
-        "line": 165,
+        "line": 167,
         "column": 7
       }
     },
@@ -798,7 +853,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
-        "line": 176,
+        "line": 178,
         "column": 7
       }
     },
@@ -809,7 +864,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
-        "line": 183,
+        "line": 185,
         "column": 7
       }
     },
@@ -1089,6 +1144,248 @@
       }
     },
     {
+      "name": "comparePostgresCollection",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 28,
+        "column": 14
+      }
+    },
+    {
+      "name": "compareField",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 36,
+        "column": 7
+      }
+    },
+    {
+      "name": "compareNullability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 63,
+        "column": 7
+      }
+    },
+    {
+      "name": "compareUniqueness",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 77,
+        "column": 7
+      }
+    },
+    {
+      "name": "compareDefault",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 91,
+        "column": 7
+      }
+    },
+    {
+      "name": "comparePrimaryKey",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 106,
+        "column": 7
+      }
+    },
+    {
+      "name": "defaultMatches",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 127,
+        "column": 7
+      }
+    },
+    {
+      "name": "stringDefaultMatches",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 141,
+        "column": 7
+      }
+    },
+    {
+      "name": "sameInstant",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 152,
+        "column": 7
+      }
+    },
+    {
+      "name": "toTime",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 153,
+        "column": 9
+      }
+    },
+    {
+      "name": "sameJson",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 164,
+        "column": 7
+      }
+    },
+    {
+      "name": "normalizeDefaultExpression",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "line": 176,
+        "column": 7
+      }
+    },
+    {
+      "name": "introspectPostgresCollectionAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "line": 45,
+        "column": 14
+      }
+    },
+    {
+      "name": "toConstraint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "line": 64,
+        "column": 7
+      }
+    },
+    {
+      "name": "provisionPostgresCollectionAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 27,
+        "column": 14
+      }
+    },
+    {
+      "name": "inspect",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 45,
+        "column": 7
+      }
+    },
+    {
+      "name": "create",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 56,
+        "column": 7
+      }
+    },
+    {
+      "name": "toExistingOutcome",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 68,
+        "column": 7
+      }
+    },
+    {
+      "name": "toCreatedOutcome",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 86,
+        "column": 7
+      }
+    },
+    {
+      "name": "failed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 97,
+        "column": 7
+      }
+    },
+    {
+      "name": "verificationError",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 103,
+        "column": 7
+      }
+    },
+    {
+      "name": "describe",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "line": 108,
+        "column": 7
+      }
+    },
+    {
       "name": "buildPostgresFilters",
       "description": null,
       "see": [],
@@ -1244,6 +1541,16 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "test/createCollectionProvisioning.test.ts",
+        "toPath": "src/features/postgres/adapters/ports.ts",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromPath": "test/createCollectionProvisioning.test.ts",
+        "toPath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
         "fromPath": "test/index.test.ts",
         "toPath": "src/features/postgres/adapters/ports.ts",
         "sourcePath": "test/index.test.ts"
@@ -1316,6 +1623,11 @@
       {
         "fromPath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
         "toPath": "src/features/postgres/schema/buildPostgresDeleteCollectionSql.ts",
+        "sourcePath": "src/features/postgres/adapters/PostgresDbAdapter.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/adapters/PostgresDbAdapter.ts",
+        "toPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
         "sourcePath": "src/features/postgres/adapters/PostgresDbAdapter.ts"
       },
       {
@@ -1484,6 +1796,46 @@
         "sourcePath": "src/features/postgres/schema/buildPostgresDeleteCollectionSql.ts"
       },
       {
+        "fromPath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "toPath": "src/types/postgresSchema.ts",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "toPath": "src/types/postgresSchema.ts",
+        "sourcePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "toPath": "src/features/postgres/adapters/ports.ts",
+        "sourcePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "toPath": "src/types/postgresSchema.ts",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "toPath": "src/features/postgres/adapters/ports.ts",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "toPath": "src/features/postgres/utils/toPostgresAdapterError.ts",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "toPath": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromPath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts",
+        "toPath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
         "fromPath": "src/features/postgres/utils/buildPostgresFilters.ts",
         "toPath": "src/features/postgres/utils/validatePostgresIdentifier.ts",
         "sourcePath": "src/features/postgres/utils/buildPostgresFilters.ts"
@@ -1495,6 +1847,66 @@
       }
     ],
     "calls": [
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createDatabase",
+        "callExpression": "createDatabase",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCollection",
+        "callExpression": "adapter.createCollection",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCount",
+        "callExpression": "createCount",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCollection",
+        "callExpression": "missing.adapter.createCollection",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCollection",
+        "callExpression": "mismatched.adapter.createCollection",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCollection",
+        "callExpression": "compatible.adapter.createCollection",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "generateCreateCollectionSql",
+        "callExpression": "adapter.generateCreateCollectionSql",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
+      {
+        "fromSymbol": "test/createCollectionProvisioning.test.ts",
+        "toSymbol": "createCollection",
+        "callExpression": "new PostgresDbAdapter(pool).createCollection",
+        "sourcePath": "test/createCollectionProvisioning.test.ts"
+      },
       {
         "fromSymbol": "test/index.test.ts",
         "toSymbol": "test",
@@ -1725,8 +2137,8 @@
       },
       {
         "fromSymbol": "createCollection",
-        "toSymbol": "executeAdmin",
-        "callExpression": "this.executeAdmin",
+        "toSymbol": "provisionPostgresCollectionAsync",
+        "callExpression": "provisionPostgresCollectionAsync",
         "sourcePath": "src/features/postgres/adapters/PostgresDbAdapter.ts"
       },
       {
@@ -2130,6 +2542,174 @@
         "toSymbol": "toPostgresTableName",
         "callExpression": "toPostgresTableName",
         "sourcePath": "src/features/postgres/schema/buildPostgresDeleteCollectionSql.ts"
+      },
+      {
+        "fromSymbol": "src/features/postgres/schema/comparePostgresCollection.ts",
+        "toSymbol": "compareField",
+        "callExpression": "compareField",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "comparePostgresCollection",
+        "toSymbol": "comparePrimaryKey",
+        "callExpression": "comparePrimaryKey",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "compareField",
+        "toSymbol": "compareNullability",
+        "callExpression": "compareNullability",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "compareField",
+        "toSymbol": "compareUniqueness",
+        "callExpression": "compareUniqueness",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "compareField",
+        "toSymbol": "compareDefault",
+        "callExpression": "compareDefault",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "compareDefault",
+        "toSymbol": "defaultMatches",
+        "callExpression": "defaultMatches",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "defaultMatches",
+        "toSymbol": "normalizeDefaultExpression",
+        "callExpression": "normalizeDefaultExpression",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "defaultMatches",
+        "toSymbol": "stringDefaultMatches",
+        "callExpression": "stringDefaultMatches",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "stringDefaultMatches",
+        "toSymbol": "sameInstant",
+        "callExpression": "sameInstant",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "stringDefaultMatches",
+        "toSymbol": "sameJson",
+        "callExpression": "sameJson",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "sameInstant",
+        "toSymbol": "toTime",
+        "callExpression": "toTime",
+        "sourcePath": "src/features/postgres/schema/comparePostgresCollection.ts"
+      },
+      {
+        "fromSymbol": "introspectPostgresCollectionAsync",
+        "toSymbol": "query",
+        "callExpression": "db.query",
+        "sourcePath": "src/features/postgres/schema/introspectPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "inspect",
+        "callExpression": "inspect",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "failed",
+        "callExpression": "failed",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "toExistingOutcome",
+        "callExpression": "toExistingOutcome",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "create",
+        "callExpression": "create",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "verificationError",
+        "callExpression": "verificationError",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "provisionPostgresCollectionAsync",
+        "toSymbol": "toCreatedOutcome",
+        "callExpression": "toCreatedOutcome",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "inspect",
+        "toSymbol": "introspectPostgresCollectionAsync",
+        "callExpression": "introspectPostgresCollectionAsync",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "inspect",
+        "toSymbol": "toPostgresAdapterError",
+        "callExpression": "toPostgresAdapterError",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "create",
+        "toSymbol": "query",
+        "callExpression": "db.query",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "create",
+        "toSymbol": "toPostgresAdapterError",
+        "callExpression": "toPostgresAdapterError",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toExistingOutcome",
+        "toSymbol": "comparePostgresCollection",
+        "callExpression": "comparePostgresCollection",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toExistingOutcome",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toCreatedOutcome",
+        "toSymbol": "comparePostgresCollection",
+        "callExpression": "comparePostgresCollection",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toCreatedOutcome",
+        "toSymbol": "failed",
+        "callExpression": "failed",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toCreatedOutcome",
+        "toSymbol": "verificationError",
+        "callExpression": "verificationError",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
+      },
+      {
+        "fromSymbol": "toCreatedOutcome",
+        "toSymbol": "describe",
+        "callExpression": "describe",
+        "sourcePath": "src/features/postgres/schema/provisionPostgresCollectionAsync.ts"
       },
       {
         "fromSymbol": "src/features/postgres/utils/buildPostgresFilters.ts",
