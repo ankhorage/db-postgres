@@ -81,12 +81,12 @@ test('reports created only after introspection verifies the new table', async ()
   expect(createCount(statements)).toBe(1);
 });
 
-test('reports compatible without executing DDL for a satisfying existing table', async () => {
+test('reports compatible as executed without running DDL for a satisfying existing table', async () => {
   const { adapter, statements } = createDatabase({ initial: matchingTable });
   const result = await adapter.createCollection(definition);
   expect(result).toMatchObject({
     ok: true,
-    executed: false,
+    executed: true,
     provisioning: { status: 'compatible' },
   });
   expect(createCount(statements)).toBe(0);
@@ -214,7 +214,7 @@ test('resolves a concurrent creation race by the actual table state', async () =
   });
   expect(await compatible.adapter.createCollection(definition)).toMatchObject({
     ok: true,
-    executed: false,
+    executed: true,
     provisioning: { status: 'compatible' },
   });
 });

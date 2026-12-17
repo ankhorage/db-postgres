@@ -20,7 +20,8 @@ type Inspection =
  *
  * A missing table is created with the supplied non-destructive `CREATE TABLE` and then read back;
  * `created` is reported only when the introspected result satisfies the definition. An existing
- * table is never altered: it is reported as `compatible` or `incompatible`. Any failure to inspect,
+ * table is never altered: it is reported as `compatible` (confirmed by live introspection, so the
+ * result is `executed: true` even though no DDL ran) or `incompatible`. Any failure to inspect,
  * create, or verify is `failed`, so provisioning is never confirmed without verification.
  */
 export const provisionPostgresCollectionAsync = async (
@@ -71,7 +72,7 @@ const toExistingOutcome = (
 ): DbAdminResult => {
   const conflicts = comparePostgresCollection(input, snapshot);
   return conflicts.length === 0
-    ? { ok: true, executed: false, sql, provisioning: { status: 'compatible' } }
+    ? { ok: true, executed: true, sql, provisioning: { status: 'compatible' } }
     : {
         ok: false,
         error: {
