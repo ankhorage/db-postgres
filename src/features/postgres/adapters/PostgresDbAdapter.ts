@@ -1,5 +1,6 @@
 import type {
   DbAdapter,
+  DbAdminResult,
   DbCollectionDefinition,
   DbCollectionReference,
   DbDeleteInput,
@@ -17,6 +18,7 @@ import { buildPostgresSelectQuery } from '../queries/buildPostgresSelectQuery.js
 import { buildPostgresUpdateQuery } from '../queries/buildPostgresUpdateQuery.js';
 import { buildPostgresCreateCollectionSql } from '../schema/buildPostgresCreateCollectionSql.js';
 import { buildPostgresDeleteCollectionSql } from '../schema/buildPostgresDeleteCollectionSql.js';
+import { provisionPostgresCollectionAsync } from '../schema/provisionPostgresCollectionAsync.js';
 import type { PostgresAdapter } from '../types.js';
 import { toPostgresAdapterError } from '../utils/toPostgresAdapterError.js';
 import type { PostgresClientPort, PostgresPoolPort, PostgresQueryPort } from './ports.js';
@@ -97,9 +99,9 @@ export class PostgresDbAdapter implements PostgresAdapter {
       return this.adminFail(cause);
     }
   }
-  public async createCollection(input: DbCollectionDefinition) {
+  public async createCollection(input: DbCollectionDefinition): Promise<DbAdminResult> {
     const sql = this.generateCreateCollectionSql(input);
-    return sql.ok ? this.executeAdmin(sql.sql) : sql;
+    return sql.ok ? provisionPostgresCollectionAsync(this.pool, input, sql.sql) : sql;
   }
   public async deleteCollection(input: DbCollectionReference) {
     const sql = this.generateDeleteCollectionSql(input);
