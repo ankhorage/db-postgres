@@ -9,6 +9,7 @@ interface FakeColumn {
   readonly type: string;
   readonly not_null: boolean;
   readonly default_expression: string | null;
+  readonly is_generated?: boolean;
 }
 interface FakeTable {
   readonly columns: readonly FakeColumn[];
@@ -104,9 +105,59 @@ test('tolerates extra columns and a primary key implied NOT NULL', async () => {
   });
   const result = await adapter.createCollection({
     ...definition,
-    fields: [{ name: 'id', type: 'uuid' }],
+    fields: [
+      { name: 'id', type: 'uuid' },
+      { name: 'email', type: 'text', required: true, unique: true },
+    ],
   });
   expect(result).toMatchObject({ ok: true, provisioning: { status: 'compatible' } });
+});
+
+const extraColumnDefinition: DbCollectionDefinition = {
+  ...definition,
+  fields: [{ name: 'id', type: 'uuid', required: true }],
+};
+
+const extraColumn = (
+  name: string,
+  notNull: boolean,
+  rest: Partial<FakeColumn> = {},
+): FakeTable => ({
+  columns: [
+    { name: 'id', type: 'uuid', not_null: true, default_expression: null },
+    { name, type: 'text', not_null: notNull, default_expression: null, ...rest },
+  ],
+  constraints: [{ kind: 'p', columns: ['id'] }],
+});
+
+test('reports incompatible for an undeclared NOT NULL column without default or generation', async () => {
+  const { adapter, statements } = createDatabase({ initial: extraColumn('tenant', true) });
+  const result = await adapter.createCollection(extraColumnDefinition);
+  expect(result).toMatchObject({
+    ok: false,
+    error: { code: 'COLLECTION_INCOMPATIBLE' },
+    provisioning: { status: 'incompatible', conflicts: [{ field: 'tenant' }] },
+  });
+  expect(createCount(statements)).toBe(0);
+});
+
+test('tolerates undeclared columns that are nullable, defaulted, or database-generated', async () => {
+  const tables = [
+    extraColumn('optional', false),
+    extraColumn('serial', true, { default_expression: "nextval('s'::regclass)" }),
+    extraColumn('identity', true, { is_generated: true }),
+  ];
+  for (const initial of tables) {
+    const { adapter } = createDatabase({ initial });
+    const result = await adapter.createCollection(extraColumnDefinition);
+    expect(result).toMatchObject({ ok: true, provisioning: { status: 'compatible' } });
+  }
+});
+
+test('reports failed, not created, when a created table has an unsatisfiable extra column', async () => {
+  const { adapter } = createDatabase({ initial: null, afterCreate: extraColumn('tenant', true) });
+  const result = await adapter.createCollection(extraColumnDefinition);
+  expect(result).toMatchObject({ ok: false, provisioning: { status: 'failed' } });
 });
 
 test('compares canonicalized datetime, json, and uuid defaults by meaning', async () => {

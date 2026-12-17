@@ -6,6 +6,8 @@ export interface PostgresColumnSnapshot {
   readonly notNull: boolean;
   /** Default expression from `pg_get_expr`, or `null` when the column has no default. */
   readonly defaultExpression: string | null;
+  /** Whether the database generates the value, via an identity or a generated column. */
+  readonly generated: boolean;
 }
 
 /** A primary-key or unique constraint with its ordered column names. */

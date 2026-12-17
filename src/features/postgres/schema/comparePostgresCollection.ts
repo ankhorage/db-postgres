@@ -21,9 +21,11 @@ const POSTGRES_TYPE_BY_FIELD_TYPE: Record<DbFieldDefinition['type'], string> = {
 /**
  * Lists every reason an introspected table cannot satisfy a collection definition.
  *
- * An empty result means the table is compatible. Extra columns and constraints are tolerated; a
- * missing column, a different type, a missing required, unique, or primary-key guarantee, or a
- * different default is a conflict. Comparison is purely read-only.
+ * An empty result means the table is compatible. Extra nullable columns, extra columns with a
+ * default or database-generated value, and extra constraints are tolerated. A missing column, a
+ * different type, a missing required, unique, or primary-key guarantee, a different default, or an
+ * undeclared NOT NULL column without a default or generated value is a conflict, because it makes
+ * declarative inserts fail. Comparison is purely read-only.
  */
 export const comparePostgresCollection = (
   definition: DbCollectionDefinition,
@@ -31,7 +33,28 @@ export const comparePostgresCollection = (
 ): readonly DbCollectionConflict[] => [
   ...definition.fields.flatMap((field) => compareField(field, snapshot)),
   ...comparePrimaryKey(definition, snapshot),
+  ...compareExtraColumns(definition, snapshot),
 ];
+
+/** Flags undeclared columns that inserts cannot satisfy: NOT NULL without default or generation. */
+const compareExtraColumns = (
+  definition: DbCollectionDefinition,
+  snapshot: PostgresCollectionSnapshot,
+): readonly DbCollectionConflict[] => {
+  const declared = new Set(definition.fields.map((field) => field.name));
+  return snapshot.columns
+    .filter(
+      (column) =>
+        !declared.has(column.name) &&
+        column.notNull &&
+        column.defaultExpression === null &&
+        !column.generated,
+    )
+    .map((column) => ({
+      field: column.name,
+      message: `Column "${column.name}" is not declared, is NOT NULL, and has no default or generated value.`,
+    }));
+};
 
 const compareField = (
   field: DbFieldDefinition,
