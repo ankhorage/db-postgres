@@ -90,7 +90,7 @@ Source: `src/features/postgres/types.ts:7:1`
 
 Kind: `type`
 Module: `src/features/postgres/budget/types.ts`
-Source: `src/features/postgres/budget/types.ts:31:1`
+Source: `src/features/postgres/budget/types.ts:36:1`
 
 Durable admission shared across callers, processes and runtime isolates.
 
@@ -119,12 +119,13 @@ Configure a durable, atomic PostgreSQL request budget.
 | minIntervalMs | property | `number` | no |  |
 | tableName | property | `string` | no |  |
 | timeoutMs | property | `number` | no |  |
+| windowMs | property | `number` | no |  |
 
 ## PostgresRequestBudgetInput
 
 Kind: `type`
 Module: `src/features/postgres/budget/types.ts`
-Source: `src/features/postgres/budget/types.ts:15:1`
+Source: `src/features/postgres/budget/types.ts:20:1`
 
 Identify the budget a request draws from; structurally compatible with the API admission port.
 
@@ -139,7 +140,7 @@ Identify the budget a request draws from; structurally compatible with the API a
 
 Kind: `type`
 Module: `src/features/postgres/budget/types.ts`
-Source: `src/features/postgres/budget/types.ts:25:1`
+Source: `src/features/postgres/budget/types.ts:30:1`
 
 One admitted execution; it holds the key's single-flight lease until released and never refunds the attempt.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- 92f3e56: Add optional time-window admission to the PostgreSQL request budget through `windowMs`. Budgets without it keep lifetime semantics; windowed budgets add one nullable column and keep existing rows and leases.
+
 ## 0.3.1
 
 ### Patch Changes

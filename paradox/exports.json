@@ -248,7 +248,7 @@
     "modulePath": "src/features/postgres/budget/types.ts",
     "sourceLocation": {
       "filePath": "src/features/postgres/budget/types.ts",
-      "line": 31,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -338,6 +338,13 @@
         "type": "number",
         "required": false,
         "description": null
+      },
+      {
+        "name": "windowMs",
+        "kind": "property",
+        "type": "number",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -353,7 +360,7 @@
     "modulePath": "src/features/postgres/budget/types.ts",
     "sourceLocation": {
       "filePath": "src/features/postgres/budget/types.ts",
-      "line": 15,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -390,7 +397,7 @@
     "modulePath": "src/features/postgres/budget/types.ts",
     "sourceLocation": {
       "filePath": "src/features/postgres/budget/types.ts",
-      "line": 25,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
