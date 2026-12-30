@@ -1,8 +1,13 @@
 /*** Configure a durable, atomic PostgreSQL request budget. */
 export interface PostgresRequestBudgetConfig {
   readonly connectionString: string;
-  /** Maximum number of admitted requests per budget key; at least one. */
+  /** Maximum number of admitted requests per budget key, in total or per `windowMs`; at least one. */
   readonly limit: number;
+  /**
+   * Length of the fixed window that `limit` applies to, in milliseconds. Omit it to keep a
+   * lifetime budget. A window opens with its first admission on the database clock.
+   */
+  readonly windowMs?: number;
   /** Abort window applied to every admitted execution; defaults to fifteen seconds. */
   readonly timeoutMs?: number;
   /** Minimum spacing per budget key between admissions and from the previous settled execution; defaults to one second. */
@@ -29,10 +34,13 @@ export interface PostgresRequestReservation {
 
 /*** Durable admission shared across callers, processes and runtime isolates. */
 export interface PostgresRequestBudget {
-  /** Create the budget table when it does not exist; schema changes are always explicit. */
+  /**
+   * Create the budget table when it does not exist, and add the window column when `windowMs` is
+   * configured; existing rows are kept. Schema changes are always explicit.
+   */
   ensureSchemaAsync(): Promise<void>;
   /**
-   * Atomically admit one request, or return `undefined` when the budget is exhausted, another
+   * Atomically admit one request, or return `undefined` when the budget or its current window is exhausted, another
    * execution holds the lease, or the minimum spacing has not elapsed. Rejects when the state
    * cannot be established, so callers never execute on uncertain admission. A lease never
    * expires on its own: if a holder crashes or its release cannot be confirmed, the key stays
